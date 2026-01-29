@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STEPS Technical Appendix (Plain-language guide)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Appendix-specific readability tweaks (keeps main app styling intact) */
+    .appendix-shell{max-width:980px;margin:0 auto;padding:24px}
+    .appendix-shell h1{margin:0 0 8px 0}
+    .appendix-shell h2{margin:24px 0 8px 0}
+    .appendix-shell h3{margin:16px 0 6px 0}
+    .appendix-shell p{line-height:1.55;margin:8px 0}
+    .appendix-shell ul{margin:8px 0 8px 20px}
+    .appendix-shell li{margin:4px 0}
+    .appendix-callout{border:1px solid rgba(0,0,0,0.15);border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff}
+    .appendix-table{width:100%;border-collapse:collapse;margin:10px 0}
+    .appendix-table th,.appendix-table td{border:1px solid rgba(0,0,0,0.18);padding:8px 10px;vertical-align:top}
+    .appendix-table th{background:rgba(0,0,0,0.04);text-align:left}
+    .muted{opacity:0.85}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+
+    @media print{
+      .appendix-shell{padding:0}
+      a{color:inherit;text-decoration:none}
+      .appendix-callout{break-inside:avoid}
+      .appendix-table{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <main class="appendix-shell">
+    <header>
+      <h1>STEPS: Technical Appendix (Plain-language guide)</h1>
+      <p class="muted">Scalable Training Estimation and Planning System (STEPS) for FETP India scale-up decision support.</p>
+      <div class="appendix-callout">
+        <p><strong>What this appendix is for.</strong> This document explains what STEPS does, what it does not do, how to use it step-by-step, and how to interpret the main outputs (costs, benefits, net benefit, BCR, and feasibility constraints). It is written for non-technical FETP audiences and decision-makers.</p>
+      </div>
+    </header>
+
+    <h2>1. What STEPS does</h2>
+    <p>STEPS helps users explore alternative ways to deliver Field Epidemiology Training Programmes (FETP) in India. It converts user inputs (for example, number of cohorts, trainees per cohort, delivery mode, and mentorship intensity) into a set of national summaries that are useful for planning and discussion.</p>
+    <p>STEPS is designed to support scenario comparison. It can help answer questions such as:</p>
+    <ul>
+      <li>How do total training costs change if we increase cohorts or change delivery mode?</li>
+      <li>Which configurations are most likely to be endorsed (based on the preference model embedded in STEPS)?</li>
+      <li>Which scenarios exceed mentor availability or hub capacity under current assumptions?</li>
+      <li>How do costs, perceived value, and epidemiological outbreak-response benefits combine into net benefit and BCR?</li>
+    </ul>
+
+    <h2>2. What STEPS does not do</h2>
+    <p>STEPS is not a forecasting model for disease outbreaks and it is not a definitive budget submission tool. It does not automatically prove that a scenario will work in practice. Instead, it provides transparent, consistent calculations for exploring options and preparing decision-ready summaries.</p>
+    <div class="appendix-callout">
+      <p><strong>Important:</strong> Results depend on the assumptions you set (for example, completion rate, number of outbreak responses per graduate per year, mentor availability, and the number of training hubs). Use STEPS outputs as structured evidence for discussion, and pair them with programme knowledge and operational planning.</p>
+    </div>
+
+    <h2>3. Step-by-step: how to use STEPS</h2>
+    <ol>
+      <li><strong>Start with the baseline.</strong> When STEPS loads, it starts on the <em>status quo</em> (business-as-usual) baseline. This baseline is used as the comparison point across the tool.</li>
+      <li><strong>Use the Planner tab to create a scenario.</strong> Choose a programme tier (Frontline, Intermediate, Advanced), then set the scenario inputs (cohorts, trainees per cohort, delivery mode, mentorship intensity, and indicative monthly cost per trainee). Check the calculated national summaries in the Planner outputs.</li>
+      <li><strong>Check feasibility.</strong> Review whether the scenario fits within the assumed number of available mentors and available training hubs. If a scenario exceeds capacity, STEPS flags it and reports the shortfall.</li>
+      <li><strong>Use the National Simulation tab.</strong> Explore cumulative national totals over the planning horizon and see how totals change when cohorts, completion, and capacity constraints change.</li>
+      <li><strong>Use the Sensitivity tab.</strong> Stress-test results by changing key assumptions (for example, completion rate or value parameters) and reviewing how net benefit and BCR respond.</li>
+      <li><strong>Save scenarios.</strong> Save scenarios you want to keep. You can shortlist or pin scenarios to focus reporting and comparison.</li>
+      <li><strong>Export a Word report.</strong> In the Saved Scenarios tab, export a professionally formatted <strong>Word report (.docx)</strong> for printing and sharing with policymakers.</li>
+      <li><strong>Use the Copilot tab for drafting.</strong> Copy a policy brief prompt or a scenario comparison prompt, paste it into Microsoft Copilot (or ChatGPT), and generate a narrative brief using the embedded STEPS numbers.</li>
+    </ol>
+
+    <h2>4. Baseline (business as usual)</h2>
+    <p>STEPS uses a baseline that represents current delivery patterns. The baseline is editable in the Planner baseline panel, but the default values are:</p>
+    <table class="appendix-table">
+      <thead>
+        <tr><th>Programme tier</th><th>Baseline defaults</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Frontline</strong> (since 2026)</td>
+          <td>Cohorts: 36; Trainees per cohort: 30–40; Completion rate: 94%; Career incentives: none; Mentorship: low intensity (5+ trainees per mentor); Delivery mode: fully in-person.</td>
+        </tr>
+        <tr>
+          <td><strong>Intermediate</strong> (since 2019)</td>
+          <td>Cohorts: 11; Trainees per cohort: 15–20; Completion rate: &gt;75%; Career incentives: none; Mentorship: medium (3–4 trainees per mentor); Delivery mode: fully in-person.</td>
+        </tr>
+        <tr>
+          <td><strong>Advanced</strong> (since 2012)</td>
+          <td>Cohorts: 14; Trainees per cohort: 10; Completion rate: &gt;75%; Career incentives: university qualification; Mentorship: high (2 trainees per mentor); Delivery mode: fully in-person.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Key outputs and how to interpret them</h2>
+
+    <h3>5.1 Costs</h3>
+    <p><strong>Cost per trainee per month (INR)</strong> is an indicative monthly economic cost of delivery. STEPS multiplies this by the number of trainees, the number of cohorts, and the duration assumptions to summarise:</p>
+    <ul>
+      <li><strong>Direct cost</strong>: core delivery cost based on the monthly cost input.</li>
+      <li><strong>Mentor cost</strong>: an additional support cost linked to mentorship requirements.</li>
+      <li><strong>Economic cost</strong>: total cost used for net benefit and BCR calculations.</li>
+    </ul>
+
+    <h3>5.2 Perceived programme value (benefit from the preference model)</h3>
+    <p>STEPS embeds a preference model (from the DCE study) that predicts an <strong>endorsement rate</strong> and a <strong>perceived programme value</strong> for each configuration. These figures represent the value stakeholders place on the programme features. They are used to construct a benefit summary that is comparable across scenarios.</p>
+
+    <h3>5.3 Epidemiological outbreak-response benefit</h3>
+    <p>STEPS can add a simple outbreak-response benefit module. The default assumption is a minimum of <strong>1 outbreak response per graduate per year</strong>. This module is intended to represent additional public health value from faster detection and response, not a full epidemiological simulation.</p>
+
+    <h3>5.4 Net benefit and benefit–cost ratio (BCR)</h3>
+    <p><strong>Net benefit</strong> is calculated as <em>total benefits minus total costs</em>. Positive net benefit indicates benefits exceed costs under the current assumptions.</p>
+    <p><strong>BCR</strong> (benefit–cost ratio) is calculated as <em>total benefits divided by total costs</em>. Values above 1 indicate benefits exceed costs.</p>
+
+    <h3>5.5 Feasibility constraints (mentors and hubs)</h3>
+    <p>Feasibility flags help identify whether a scenario is realistically deliverable under current capacity assumptions.</p>
+    <ul>
+      <li><strong>Mentor availability.</strong> STEPS compares the number of mentors required (based on mentorship intensity and cohort size) against an indicative national supply (default ~60).</li>
+      <li><strong>Hub capacity.</strong> STEPS compares total cohorts against the number of training hubs (default 4) and the assumed maximum cohorts per hub per year (default 12). If cohorts exceed capacity, the scenario is flagged.</li>
+    </ul>
+
+    <h2>6. Worked example (simple numbers)</h2>
+    <div class="appendix-callout">
+      <p><strong>Example:</strong> Suppose an Intermediate scenario runs 10 cohorts with 20 trainees per cohort, at 150,000 INR per trainee per month. Assume 12 months of delivery for illustration.</p>
+      <ul>
+        <li>Total trainees = 10 × 20 = 200 trainees.</li>
+        <li>Indicative direct cost = 200 × 150,000 × 12 = 360,000,000 INR (360 million INR).</li>
+        <li>If mentorship intensity is medium (3–4 trainees per mentor), required mentors per cohort is roughly 20/4 = 5 mentors (rounded). Across 10 cohorts, that is about 50 mentors. If national availability is 60, the scenario is <em>within mentor capacity</em>.</li>
+        <li>Interpretation: the scenario is feasible on mentors under this assumption; if the number of cohorts rises, the tool will show a mentor shortfall.</li>
+      </ul>
+      <p class="muted">The exact cost and benefit calculations in STEPS include additional components (mentor support costs, endorsement, and optional outbreak-response benefit). The example is only to show how inputs scale outputs.</p>
+    </div>
+
+    <div class="appendix-callout">
+      <p><strong>Example: baseline comparison (what changes?)</strong> Suppose the baseline for Intermediate is 11 cohorts with 18 trainees per cohort. You test a new scenario with 15 cohorts and 20 trainees per cohort.</p>
+      <ul>
+        <li><strong>Extra cohorts:</strong> 15 − 11 = 4 additional cohorts.</li>
+        <li><strong>Extra trainees:</strong> Baseline trainees = 11 × 18 = 198. Scenario trainees = 15 × 20 = 300. Difference = 102 additional trainees.</li>
+        <li><strong>Costs:</strong> if cost per trainee per month stays the same, total costs rise approximately in proportion to the additional trainees (plus any additional mentor support costs).</li>
+        <li><strong>Benefits:</strong> if completion rates stay the same, more cohorts and trainees produce more graduates, which increases outbreak-response benefits and may improve net benefit and BCR.</li>
+        <li><strong>Feasibility:</strong> STEPS will check whether the extra cohorts push you over (i) available mentors or (ii) hub capacity over the planning horizon.</li>
+      </ul>
+      <p class="muted">STEPS reports both <em>absolute totals</em> (scenario) and <em>changes relative to baseline</em> (incremental cost, incremental benefit, incremental net benefit).</p>
+    </div>
+
+    <h2>7. How key assumptions influence results</h2>
+    <table class="appendix-table">
+      <thead>
+        <tr><th>Assumption</th><th>What happens if you increase it?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Completion rate (%)</td>
+          <td>More graduates are produced from the same number of trainees, which raises outbreak-response benefits and can improve net benefit and BCR.</td>
+        </tr>
+        <tr>
+          <td>Cohorts / trainees per cohort</td>
+          <td>Costs rise roughly proportionally. Benefits may also rise, but feasibility constraints are more likely to bind (mentor shortfall or hub capacity exceedance).</td>
+        </tr>
+        <tr>
+          <td>Mentorship intensity</td>
+          <td>More intensive mentorship (fewer trainees per mentor) increases mentor requirements and may increase support costs. It can improve perceived value in the preference model depending on the estimated coefficients.</td>
+        </tr>
+        <tr>
+          <td>Cost per trainee per month</td>
+          <td>Raises total costs directly. If benefits do not increase similarly, net benefit falls and BCR decreases.</td>
+        </tr>
+        <tr>
+          <td>Outbreak responses per graduate per year</td>
+          <td>Increases epidemiological benefits, improving net benefit and BCR if the outbreak module is enabled.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>8. Reporting outputs</h2>
+    <p>STEPS exports scenario reporting as a <strong>Word document (.docx)</strong> from the Saved Scenarios tab. The report includes scenario inputs, assumptions, national cost and benefit summaries, feasibility constraints, and a short interpretation section written in plain language.</p>
+
+    <h2>9. Notes on evidence and limitations</h2>
+    <p>The preference model outputs (endorsement and perceived value) reflect the underlying DCE evidence and the assumptions coded into STEPS. They are intended for scenario comparison, not for claiming precise monetary values. Epidemiological benefits are an optional module intended to capture additional public health value in a simplified, transparent way.</p>
+
+    <h2>10. Glossary (quick definitions)</h2>
+    <ul>
+      <li><strong>Cohort:</strong> a group of trainees starting the programme together.</li>
+      <li><strong>Endorsement rate:</strong> predicted share of respondents who would endorse the configuration (from the preference model).</li>
+      <li><strong>Perceived programme value:</strong> value stakeholders place on the programme features, expressed in INR terms in STEPS.</li>
+      <li><strong>Economic cost:</strong> cost total used for net benefit and BCR calculations (direct + mentor support, and optional opportunity costs if enabled).</li>
+      <li><strong>Net benefit:</strong> total benefits minus total costs.</li>
+      <li><strong>BCR:</strong> total benefits divided by total costs (values above 1 imply benefits exceed costs).</li>
+      <li><strong>Mentor shortfall:</strong> the number of mentors required beyond the assumed national supply.</li>
+      <li><strong>Hub capacity flag:</strong> indicates whether total cohorts exceed the assumed annual capacity of available training hubs.</li>
+    </ul>
+
+    <footer class="muted" style="margin-top:24px">
+      <p>Generated for STEPS decision aid users. For questions, refer to the tool’s Settings and Assumptions tab and the in-app help icons.</p>
+    </footer>
+  </main>
+</body>
+</html>
